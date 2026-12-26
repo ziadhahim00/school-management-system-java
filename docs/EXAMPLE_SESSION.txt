@@ -1,0 +1,242 @@
+Enter School Name: Green Valley School
+Enter Address: 1 Main Street
+Enter Contact Number: 011 555 0100
+Enter Medium of Study: English
+Enter number of seats in the Auditorium: 100
+Enter the area of the Playground (sq. meters): 250
+Enter Notice Board In-charge Name: Sara
+How many Teachers? 1
+Enter details for Teacher 1
+Teacher ID: T1
+Name: Ann
+Salary: 5000
+Department ID: D1
+Subject: Math
+How many Support Staff? 0
+How many Classrooms? 1
+Enter details for Classroom 1
+Class ID: C1
+Class Name: Class One
+Teacher ID (blank to assign later): T1
+Equipment ID (blank for none): 
+
+--- School Management System ---
+A- Manage Bus
+B- Manage Students
+C- Manage Employees
+D- Manage Classrooms
+E- Manage Notice Board
+F- Manage Auditorium
+G- Show School Details
+H- Exit
+Choose an option (A-H): A
+
+--- Manage Bus ---
+1- Add Bus
+2- Show Bus Details
+3- Show Seats
+4- Go Back
+Choose an option: 1
+Enter Bus ID: B1
+Enter Driver ID: E1
+Enter Bus Number: 1234
+Enter Capacity: 30
+Enter Areas, separated by commas (blank for none): North Side, Center
+Bus added successfully!
+
+--- School Management System ---
+A- Manage Bus
+B- Manage Students
+C- Manage Employees
+D- Manage Classrooms
+E- Manage Notice Board
+F- Manage Auditorium
+G- Show School Details
+H- Exit
+Choose an option (A-H): B
+
+--- Manage Students ---
+1- Add Student
+2- Show Student Details
+3- Pay Fee
+4- Go Back
+Choose an option: 1
+Enter Student ID: S1
+Enter Student Name: Lina
+Enter Class ID (blank for none): C1
+Enter Section: A
+Enter Bus ID (blank for none): B1
+Is this a Primary Student? (yes/no): yes
+Enter Total Fees: 1000
+Student added successfully!
+
+--- School Management System ---
+A- Manage Bus
+B- Manage Students
+C- Manage Employees
+D- Manage Classrooms
+E- Manage Notice Board
+F- Manage Auditorium
+G- Show School Details
+H- Exit
+Choose an option (A-H): A
+
+--- Manage Bus ---
+1- Add Bus
+2- Show Bus Details
+3- Show Seats
+4- Go Back
+Choose an option: 3
+Bus ID: B1
+Total Seats: 30
+Occupied Seats: 1
+Available Seats: 29
+
+--- School Management System ---
+A- Manage Bus
+B- Manage Students
+C- Manage Employees
+D- Manage Classrooms
+E- Manage Notice Board
+F- Manage Auditorium
+G- Show School Details
+H- Exit
+Choose an option (A-H): B
+
+--- Manage Students ---
+1- Add Student
+2- Show Student Details
+3- Pay Fee
+4- Go Back
+Choose an option: 3
+Enter Student ID: S1
+Remaining fees for Lina: $1000.00
+Enter Amount to Pay: 1200
+Payment of $1200.00 is more than the remaining fees of $1000.00. Nothing was changed.
+
+--- School Management System ---
+A- Manage Bus
+B- Manage Students
+C- Manage Employees
+D- Manage Classrooms
+E- Manage Notice Board
+F- Manage Auditorium
+G- Show School Details
+H- Exit
+Choose an option (A-H): B
+
+--- Manage Students ---
+1- Add Student
+2- Show Student Details
+3- Pay Fee
+4- Go Back
+Choose an option: 3
+Enter Student ID: S1
+Remaining fees for Lina: $1000.00
+Enter Amount to Pay: 400
+Payment of $400.00 recorded. Remaining fees: $600.00
+
+--- School Management System ---
+A- Manage Bus
+B- Manage Students
+C- Manage Employees
+D- Manage Classrooms
+E- Manage Notice Board
+F- Manage Auditorium
+G- Show School Details
+H- Exit
+Choose an option (A-H): D
+
+--- Manage Classrooms ---
+1- Add Student to Classroom
+2- Assign Teacher to Classroom
+3- Show Classroom Details
+4- Go Back
+Choose an option: 1
+Enter Classroom ID: C1
+Enter Student ID to add: S9
+No student found with ID "S9". Nothing was changed.
+
+--- School Management System ---
+A- Manage Bus
+B- Manage Students
+C- Manage Employees
+D- Manage Classrooms
+E- Manage Notice Board
+F- Manage Auditorium
+G- Show School Details
+H- Exit
+Choose an option (A-H): D
+
+--- Manage Classrooms ---
+1- Add Student to Classroom
+2- Assign Teacher to Classroom
+3- Show Classroom Details
+4- Go Back
+Choose an option: 3
+--- Classroom Details ---
+Class ID: C1
+Class Name: Class One
+Equipment ID: None
+Teacher: Ann (T1)
+Student Count: 1
+Students: Lina (S1)
+
+--- School Management System ---
+A- Manage Bus
+B- Manage Students
+C- Manage Employees
+D- Manage Classrooms
+E- Manage Notice Board
+F- Manage Auditorium
+G- Show School Details
+H- Exit
+Choose an option (A-H): F
+
+--- Manage Auditorium ---
+1- Book Auditorium
+2- Show Event Details
+3- Show Seats
+4- Go Back
+Choose an option: 1
+Enter Event Name: Science Fair
+Enter Event Date (YYYY-MM-DD): 2027-02-30
+Enter a real date as YYYY-MM-DD, such as 2027-03-15. Please try again.
+Enter Event Date (YYYY-MM-DD): 2027-03-15
+Enter Event Time (HH:MM): 10:00
+Enter Number of Participants: 40
+Auditorium booked for event: Science Fair
+Date: 2027-03-15, Time: 10:00
+Seats booked: 40. Seats still available: 60
+
+--- School Management System ---
+A- Manage Bus
+B- Manage Students
+C- Manage Employees
+D- Manage Classrooms
+E- Manage Notice Board
+F- Manage Auditorium
+G- Show School Details
+H- Exit
+Choose an option (A-H): F
+
+--- Manage Auditorium ---
+1- Book Auditorium
+2- Show Event Details
+3- Show Seats
+4- Go Back
+Choose an option: 3
+Total Seats: 100
+Science Fair (2027-03-15 10:00): 60 seats available
+
+--- School Management System ---
+A- Manage Bus
+B- Manage Students
+C- Manage Employees
+D- Manage Classrooms
+E- Manage Notice Board
+F- Manage Auditorium
+G- Show School Details
+H- Exit
+Choose an option (A-H): H
+Exiting the program.

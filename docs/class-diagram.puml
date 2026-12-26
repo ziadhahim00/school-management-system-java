@@ -1,0 +1,224 @@
+@startuml
+set separator none
+skinparam nodesep 75
+skinparam ranksep 95
+title School Management System - class diagram
+skinparam shadowing false
+skinparam packageStyle frame
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #F8FAFC
+skinparam ClassBorderColor #475569
+skinparam ArrowColor #334155
+skinparam ArrowFontColor #1D4ED8
+hide empty members
+
+package school {
+  class Project {
+    +{static} main(args)
+  }
+}
+
+package school.ui {
+  class ConsoleMenu {
+    +run()
+  }
+  class ConsoleInput {
+    +readText()
+    +readInt()
+    +readMoney()
+    +readDate()
+    +readTime()
+    +readYesNo()
+  }
+}
+
+package school.core {
+  class SchoolManagement {
+    -schoolName : String
+    -address : String
+    -contactNumber : String
+    -mediumOfStudy : String
+    -open : boolean
+    +addEmployee(Employee)
+    +addStudent(Student)
+    +addBus(Bus)
+    +addClassroom(Classroom)
+    +enrollStudent(classId, studentId)
+    +assignTeacher(classId, teacherId)
+    +getAvailableSeats(Bus) : int
+    +getDetails() : String
+  }
+  class Department {
+    -departmentId : String
+    -departmentName : String
+    -inchargeName : String
+    +getDetails() : String
+  }
+}
+
+package school.people {
+  abstract class Employee {
+    -employeeId : String
+    -employeeName : String
+    -salary : BigDecimal
+    -departmentId : String
+    -checkedIn : boolean
+    -totalSalaryReceived : BigDecimal
+    +checkIn()
+    +receiveSalary()
+    +{abstract} getDetails() : String
+  }
+  class Teacher {
+    -subject : String
+    +addClassroom(Classroom)
+    +removeClassroom(Classroom)
+    +getStudents() : List<Student>
+    +getDetails() : String
+  }
+  class SupportStaff {
+    -designation : String
+    +getDetails() : String
+  }
+  abstract class Student {
+    -studentId : String
+    -studentName : String
+    -section : String
+    -busId : String
+    -totalFees : BigDecimal
+    -paidFees : BigDecimal
+    +payFees(BigDecimal)
+    +getRemainingFees() : BigDecimal
+    +addClassroom(Classroom)
+    +{abstract} getLevel() : String
+    +getDetails() : String
+  }
+  class PrimaryStudent {
+    +getLevel() : String
+  }
+  class HigherSecondaryStudent {
+    +getLevel() : String
+  }
+}
+
+package school.facilities {
+  class Classroom {
+    -classId : String
+    -className : String
+    -equipmentId : String
+    +addStudent(Student)
+    +assignTeacher(Teacher)
+    +removeTeacher()
+    +getDetails() : String
+  }
+  class Bus {
+    -busId : String
+    -driverId : String
+    -busNumber : String
+    -capacity : int
+    -areas : List<String>
+    +addArea(String)
+    +getDetails() : String
+  }
+  class Playground {
+    -area : double
+    -classId : String
+    -occupied : boolean
+    +addStudent(Student)
+    +getDetails() : String
+  }
+  class NoticeBoard {
+    -inchargeName : String
+    -notices : List<String>
+    +addNotice(String)
+    +addStudent(Student)
+    +getDetails() : String
+  }
+  class Auditorium {
+    -totalSeats : int
+    +book(name, date, time, seats)
+    +getAvailableSeats(AuditoriumBooking) : int
+    +getEventDetails() : String
+    +getSeatDetails() : String
+  }
+  class AuditoriumBooking {
+    -eventName : String
+    -eventDate : LocalDate
+    -eventTime : LocalTime
+    -seatsOccupied : int
+  }
+  class Lab {
+    -labId : String
+    -inchargeId : String
+    -labName : String
+    -equipmentId : String
+    -occupied : boolean
+    -totalFines : BigDecimal
+    +payFine(BigDecimal)
+    +getDetails() : String
+  }
+}
+
+package school.equipment {
+  abstract class Equipment {
+    -equipmentId : String
+    -cost : BigDecimal
+    -repairCount : int
+    +purchase(id, cost)
+    +repair()
+    +addLab(Lab)
+    +{abstract} getDetails() : String
+  }
+  class LabEquipment {
+    -equipmentName : String
+    -equipmentCount : int
+    +getDetails() : String
+  }
+  class ClassEquipment {
+    -classId : String
+    -benchCount : int
+    -fanCount : int
+    -lightCount : int
+    +getDetails() : String
+  }
+}
+
+' Inheritance
+Employee <|-- Teacher
+Employee <|-- SupportStaff
+Student <|-- PrimaryStudent
+Student <|-- HigherSecondaryStudent
+Equipment <|-- LabEquipment
+Equipment <|-- ClassEquipment
+
+' Console
+Project ..> ConsoleMenu : starts
+ConsoleMenu --> ConsoleInput
+ConsoleMenu --> SchoolManagement
+ConsoleMenu --> Auditorium
+ConsoleMenu --> NoticeBoard
+
+' School
+SchoolManagement *-- "*" Department
+SchoolManagement o-- "*" Employee
+SchoolManagement o-- "*" Student
+SchoolManagement o-- "*" Classroom
+SchoolManagement o-- "*" Bus
+SchoolManagement o-- "*" Playground
+Department o-- "*" Employee : members
+
+' Associations
+Classroom "*" -- "*" Student : enrolled
+Teacher "0..1" -- "*" Classroom : teaches
+Auditorium *-- "*" AuditoriumBooking
+Auditorium -up-> "*" SchoolManagement : used by
+Playground --> "*" Student
+NoticeBoard --> "*" Student
+Equipment --> "*" Lab
+
+legend bottom right
+  Filled diamond: composition. Hollow diamond: aggregation.
+  Line without arrowheads: both classes keep the link.
+  Student.busId refers to a Bus by its ID; SchoolManagement checks it.
+  school.util.Validator (static checks used by the classes above) is not drawn.
+endlegend
+@enduml
